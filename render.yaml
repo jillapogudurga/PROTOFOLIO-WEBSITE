@@ -1,14 +1,13 @@
 services:
   - type: web
     name: trustvault
-    runtime: node
+    runtime: docker
     plan: free
-    buildCommand: npm install
-    startCommand: npm start# persistent disks need a paid instance; free instances lose files on restart
+    healthCheckPath: /
     envVars:
-      - key: TRUST_PROXY     # Render terminates TLS in front of the app
+      - key: TRUST_PROXY
         value: "1"
-      - key: REQUIRE_EMAIL_OTP   # true = email codes at sign-up (needs Brevo); false = instant sign-up
+      - key: REQUIRE_EMAIL_OTP
         value: "false"
       - key: BREVO_API_KEY
         sync: false
@@ -16,5 +15,5 @@ services:
         sync: false
       - key: BREVO_SENDER_NAME
         value: TrustVault
-      - key: ADMIN_EMAILS    # comma-separated; these emails become admins when they register
+      - key: ADMIN_EMAILS
         sync: false
