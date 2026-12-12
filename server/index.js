@@ -12,4 +12,4 @@ const { server } = createApp({
   mailer: createMailer({ apiKey: process.env.BREVO_API_KEY, senderEmail: process.env.BREVO_SENDER_EMAIL, senderName: process.env.BREVO_SENDER_NAME || 'TrustVault', production: process.env.NODE_ENV === 'production' }),
 });
 const port = Number(process.env.PORT) || 3000;
-server.listen(port, () => console.log(`TrustVault listening on :${port}`));
+server.listen(port,'0.0.0.0', () => console.log(`TrustVault listening on :${port}`));
