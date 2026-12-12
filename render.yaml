@@ -1,8 +1,10 @@
 services:
   - type: web
     name: trustvault
-    runtime: docker
-    plan: free           # persistent disks need a paid instance; free instances lose files on restart
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start# persistent disks need a paid instance; free instances lose files on restart
     healthCheckPath: / api/health
     envVars:
       - key: TRUST_PROXY     # Render terminates TLS in front of the app
